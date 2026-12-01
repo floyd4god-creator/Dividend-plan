@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dividend Plan">
+<meta name="theme-color" content="#0b1a2e">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Dividend Income Plan</title>
+<style>
+:root{
+  --bg:#0b1a2e; --card:#13263f; --card2:#1a3253; --line:#27456b;
+  --gold:#d9b45a; --gold2:#f0d48a; --text:#eef3fa; --muted:#93a8c4;
+  --green:#4cc38a; --red:#e8705f; --blue:#5aa9e6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;font-size:16px}
+body{padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px}
+header{padding:10px 0 6px}
+header .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+header h1{margin:4px 0 0;font-size:24px;font-weight:750}
+header .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.muted{color:var(--muted)} .small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:12px}
+.stat .v{font-size:22px;font-weight:750}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+.bar{height:12px;background:#0a1626;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;min-width:3px}
+.order{display:flex;gap:12px;padding:12px;border-radius:12px;background:var(--card2);margin:8px 0;align-items:flex-start}
+.order .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--gold);color:#1b1404;font-weight:800;display:grid;place-items:center;font-size:14px}
+.order.done .n{background:var(--green)}
+.order .t{font-weight:650;line-height:1.3}
+.order .d{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.4}
+.order .act{margin-top:8px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#2c1f0a;color:var(--gold2);margin-left:6px;vertical-align:2px}
+.tag.red{background:#3a1713;color:#ffb1a5}
+button,.btn{font:inherit;font-weight:650;border:0;border-radius:10px;padding:10px 14px;background:var(--gold);color:#1b1404;cursor:pointer}
+button.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+button.sm{padding:7px 11px;font-size:14px}
+button.danger{background:transparent;color:var(--red);border:1px solid #4a2a2a}
+input,select{font:inherit;color:var(--text);background:#0a1626;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+label{font-size:13px;color:var(--muted);display:block;margin:8px 0 4px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lvl{background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center;border:1px solid transparent}
+.lvl .k{font-size:11px;color:var(--muted)}
+.lvl .a{font-weight:750;font-size:15px}
+.lvl .m{font-size:11px;color:var(--muted)}
+.lvl.hit{border-color:var(--gold);background:#2a2412}
+.lvl.hit .k{color:var(--gold2)}
+.lvl.next{border-color:var(--blue);border-style:dashed}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.r,th.r{text-align:right}
+.stage{padding:12px;border-radius:12px;background:var(--card2);margin:8px 0;border-left:4px solid var(--line)}
+.stage.now{border-left-color:var(--gold);background:#22304a}
+.stage.past{opacity:.6;border-left-color:var(--green)}
+.stage b{color:var(--gold2)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:1px;accent-color:var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(9,20,36,.97);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+nav button{background:transparent;color:var(--muted);font-size:11px;font-weight:600;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--gold2)}
+.tab{display:none}.tab.on{display:block}
+.rule{font-size:17px;line-height:1.45;font-weight:600}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.on{display:flex}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:560px;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green);color:#06210f;padding:10px 16px;border-radius:99px;font-weight:700;display:none;z-index:20}
+.neg{color:var(--red)} .pos{color:var(--green)}
+input[type=range]{padding:0;height:30px;accent-color:var(--gold);background:transparent;border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Dividend Income Accumulation Plan</div>
+    <h1 id="hdrTitle">$2,000 a month</h1>
+    <div class="sub" id="hdrSub"></div>
+  </header>
+
+  <!-- ORDERS -->
+  <section class="tab on" id="tab-orders">
+    <div class="card">
+      <h2>Your orders</h2>
+      <div id="orders"></div>
+    </div>
+    <div class="card">
+      <h2>Monthly contribution</h2>
+      <div class="row between">
+        <div><div class="big" id="contribBig"></div><div class="muted small">invested every month</div></div>
+        <button id="raiseBtn">I freed up money</button>
+      </div>
+      <div class="small muted" id="contribNote" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Rule of the day</h2>
+      <div class="rule" id="ruleToday"></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="tab" id="tab-progress">
+    <div class="card">
+      <h2>Progress to $600,000</h2>
+      <div class="row between"><div class="big" id="balBig"></div><div class="muted" id="pctTxt"></div></div>
+      <div class="bar" style="margin:10px 0 6px"><i id="mainBar"></i></div>
+      <div class="small muted" id="balAsOf"></div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="stat"><div class="v" id="incActual"></div><div class="l">Actual dividends / month<br>(last 12 months)</div></div>
+        <div class="stat"><div class="v" id="inc4"></div><div class="l">If the whole balance<br>paid 4%</div></div>
+      </div>
+      <button class="ghost sm" style="margin-top:12px" onclick="openSheet('balance')">Update balance</button>
+    </div>
+    <div class="card">
+      <h2>Milestone levels</h2>
+      <div class="levels" id="levels"></div>
+    </div>
+    <div class="card">
+      <h2>Contribution raises</h2>
+      <div id="raiseHist"></div>
+    </div>
+  </section>
+
+  <!-- HOLDINGS -->
+  <section class="tab" id="tab-holdings">
+    <div class="card">
+      <h2>Holdings vs. target</h2>
+      <div class="small muted" style="margin-bottom:8px">Enter each value from Robinhood. The targets are the allocation proposed in your plan, and you can change them.</div>
+      <table><thead><tr><th>Fund</th><th class="r">Value</th><th class="r">Now</th><th class="r">Target</th></tr></thead><tbody id="holdRows"></tbody></table>
+      <div class="row" style="margin-top:12px;gap:8px">
+        <button class="sm" onclick="openSheet('holdings')">Edit holdings</button>
+        <button class="ghost sm" onclick="useHoldingsAsBalance()">Set balance from total</button>
+      </div>
+      <div class="small muted" id="holdNote" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Current recurring schedule</h2>
+      <table><tbody id="schedRows"></tbody></table>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section class="tab" id="tab-log">
+    <div class="card">
+      <h2>Log an entry</h2>
+      <div class="pill-row">
+        <button class="sm" onclick="openSheet('contribution')">+ Contribution</button>
+        <button class="sm" onclick="openSheet('dividend')">+ Dividend</button>
+        <button class="sm ghost" onclick="openSheet('balance')">Balance update</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>History</h2>
+      <table><thead><tr><th>Date</th><th>Type</th><th class="r">Amount</th><th></th></tr></thead><tbody id="logRows"></tbody></table>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="tab" id="tab-plan">
+    <div class="card">
+      <h2>What-if calculator</h2>
+      <label>Monthly contribution: <b id="cMonthlyV" style="color:var(--text)"></b></label>
+      <input type="range" id="cMonthly" min="50" max="5000" step="10">
+      <label>Annual total return: <b id="cReturnV" style="color:var(--text)"></b></label>
+      <input type="range" id="cReturn" min="3" max="10" step="0.5">
+      <div class="grid2" style="margin-top:12px">
+        <div class="stat"><div class="v" id="cYears"></div><div class="l">Years to $600,000</div></div>
+        <div class="stat"><div class="v" id="cAge"></div><div class="l">Your age at goal</div></div>
+        <div class="stat"><div class="v" id="c5"></div><div class="l">Balance in 5 years</div></div>
+        <div class="stat"><div class="v" id="c5i"></div><div class="l">Monthly income then at 4%</div></div>
+      </div>
+      <div class="small muted" style="margin-top:10px">Starts from your current balance. Assumes reinvested dividends and steady returns, with no taxes or inflation. These are estimates, not guarantees.</div>
+    </div>
+    <div class="card">
+      <h2>Five-stage action plan</h2>
+      <div id="stages"></div>
+    </div>
+    <div class="card">
+      <h2>Quarterly review <span class="muted small" id="qLabel" style="text-transform:none;letter-spacing:0"></span></h2>
+      <div id="qList"></div>
+    </div>
+    <div class="card">
+      <h2>Rules of accumulation</h2>
+      <div id="rulesList"></div>
+    </div>
+    <div class="card">
+      <h2>DOT & backup</h2>
+      <div class="small muted" style="margin-bottom:10px">Copy status puts a short summary on your clipboard. Paste it to DOT for your Sunday check-in.</div>
+      <div class="pill-row">
+        <button class="sm" onclick="copyStatus()">Copy status for DOT</button>
+        <button class="sm ghost" onclick="exportData()">Back up data</button>
+        <button class="sm ghost" onclick="document.getElementById('importFile').click()">Restore</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none">
+      </div>
+      <label>Your age today</label>
+      <input type="number" id="ageInput" inputmode="numeric">
+    </div>
+  </section>
+</div>
+
+<nav>
+  <button class="on" data-tab="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>Orders</button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M6 16V10M11 16V6M16 16v-4M21 16V4"/></svg>Progress</button>
+  <button data-tab="holdings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/></svg>Holdings</button>
+  <button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Log</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/></svg>Plan</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const GOAL = 600000, CONSERVATIVE = 800000;
+const LEVELS = [10000,25000,50000,100000,150000,300000,450000,600000];
+const TICKERS = ['SCHD','VOO','SCHH','BRK.B','TSLA'];
+const SCHEDULE = [
+  ['VOO','$40 / month','Broad market growth'],
+  ['SCHD','$20 / month','Dividend accumulation'],
+  ['SCHH','$10 every 2 weeks','Real estate income'],
+  ['BRK.B','$20 / month','Business ownership'],
+  ['TSLA','$20 / month','Higher-risk growth']
+];
+const RULES = [
+  'Reinvest all dividends during the accumulation period.',
+  'Increase contributions as debt obligations are eliminated and funds become available.',
+  'Allocate a predetermined portion of additional business income to investments.',
+  'Review balances and annual dividends quarterly.',
+  'Avoid excessively high yields and examine distribution sustainability.',
+  'Maintain emergency funds and physical precious metals separately.',
+  'Do not borrow money to purchase dividend investments.',
+  'Preserve sufficient liquidity for retirement expenses.'
+];
+const STAGES = [
+  {target:10000, title:'Stage 1 · $10,000', text:'Maintain existing contributions, eliminate unnecessary consumer debt, protect emergency reserves and reinvest dividends.',
+   push:'Keep the recurring buys running without a break. Choose one debt to finish off. When it is gone, send that payment here.'},
+  {target:50000, title:'Stage 2 · $50,000', text:'Redirect available funds from eliminated debt payments and additional income. Consider $500 to $1,000 monthly if affordable.',
+   push:'Work toward $500 a month, then $1,000, but only as fast as your budget truly allows.'},
+  {target:100000, title:'Stage 3 · $100,000', text:'Continue reinvestment and consider allocating a portion of future book royalties, teaching revenue and business income.',
+   push:'Pick a fixed percentage of book, teaching and business income now, and send it here every time money comes in.'},
+  {target:300000, title:'Stage 4 · $300,000', text:'Evaluate a greater allocation toward sustainable dividend investments. At 4%, this could produce $1,000 monthly.',
+   push:'Start moving new money toward sustainable dividend payers. Check the payout history, not just the yield.'},
+  {target:600000, title:'Stage 5 · $600,000 to $800,000', text:'Begin receiving distributions when appropriate, maintain diversification and establish a cash reserve to smooth quarterly payments into monthly income.',
+   push:'Build the cash reserve that turns quarterly dividends into a steady monthly check.'}
+];
+const QCHECK = [
+  'Update balance from Robinhood',
+  'Enter each holding’s current value',
+  'Log every dividend received this quarter',
+  'Compare holdings to target allocation',
+  'Check that no fund’s yield looks unsustainably high',
+  'Confirm emergency fund and metals are still separate',
+  'Ask: can I raise the monthly contribution?'
+];
+
+const KEY = 'dividendPlan.v1';
+const DEFAULT = {
+  monthly: 120,
+  age: 63,
+  ageSetOn: '2026-11-30',
+  targets: {SCHD:40, VOO:35, SCHH:15, 'BRK.B':5, TSLA:5},
+  holdings: {SCHD:0, VOO:0, SCHH:0, 'BRK.B':0, TSLA:0},
+  log: [{id:1, date:'2026-11-30', type:'balance', amount:4417.40, note:'Starting Robinhood balance'}],
+  raises: [{date:'2026-11-30', from:0, to:120, note:'Plan start'}],
+  quarters: {},
+  calc: {monthly:120, ret:7}
+};
+let S;
+function load(){
+  try{ const raw = localStorage.getItem(KEY); S = raw ? Object.assign(structuredClone(DEFAULT), JSON.parse(raw)) : structuredClone(DEFAULT); }
+  catch(e){ S = structuredClone(DEFAULT); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const money = (n, d=0) => (n<0?'-':'') + '$' + Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d});
+const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const parseD = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const fmtD = s => parseD(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const monthKey = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const qKey = d => d.getFullYear()+'-Q'+(Math.floor(d.getMonth()/3)+1);
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function balanceInfo(){
+  // latest balance snapshot plus contributions logged after it
+  const snaps = S.log.filter(e=>e.type==='balance').sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+  const last = snaps[snaps.length-1];
+  if(!last) return {bal:0, asOf:null, added:0};
+  const added = S.log.filter(e=>e.type==='contribution' && (e.date>last.date || (e.date===last.date && e.id>last.id))).reduce((s,e)=>s+e.amount,0);
+  return {bal:last.amount+added, asOf:last.date, added, snap:last.amount};
+}
+function trailingDiv(){
+  const cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear()-1);
+  return S.log.filter(e=>e.type==='dividend' && parseD(e.date)>cutoff).reduce((s,e)=>s+e.amount,0);
+}
+function currentAge(){
+  const yrs = (new Date() - parseD(S.ageSetOn)) / (365.25*864e5);
+  return S.age + Math.max(0,yrs);
+}
+// months to reach target; monthly rate from effective annual
+function monthsTo(start, monthly, annualPct, target){
+  const r = Math.pow(1+annualPct/100, 1/12) - 1;
+  let b = start, m = 0;
+  if(b >= target) return 0;
+  while(b < target && m < 1200){ b = b*(1+r) + monthly; m++; }
+  return m>=1200 ? Infinity : m;
+}
+function balanceAfter(start, monthly, annualPct, months){
+  const r = Math.pow(1+annualPct/100, 1/12) - 1;
+  let b = start; for(let i=0;i<months;i++) b = b*(1+r)+monthly; return b;
+}
+function stageIndex(bal){ for(let i=0;i<STAGES.length;i++) if(bal < STAGES[i].target) return i; return STAGES.length-1; }
+function nextLevel(bal){ for(let i=0;i<LEVELS.length;i++) if(bal < LEVELS[i]) return i; return -1; }
+function durTxt(m){
+  if(m===Infinity) return 'over 100 years';
+  if(m<=0) return 'now';
+  if(m<24) return m+' month'+(m===1?'':'s');
+  return (m/12).toFixed(1)+' years';
+}
+
+function buildOrders(){
+  const now = new Date(), mk = monthKey(now), bi = balanceInfo(), bal = bi.bal;
+  const orders = [];
+  const monthName = now.toLocaleDateString('en-US',{month:'long'});
+
+  // 1. contribution this month
+  const contribThisMonth = S.log.some(e=>e.type==='contribution' && e.date.slice(0,7)===mk);
+  orders.push(contribThisMonth
+    ? {done:true, t:`${monthName} contribution logged`, d:'Done. Your recurring buys are doing the work.'}
+    : {t:`Log your ${money(S.monthly)} contribution for ${monthName}`, d:'Once your Robinhood recurring buys go through, record the total here.', act:`<button class="sm" onclick="openSheet('contribution')">Log it</button>`});
+
+  // 2. quarterly review
+  const q = qKey(now), qDone = S.quarters[q] && QCHECK.every((_,i)=>S.quarters[q][i]);
+  const prev = new Date(now.getFullYear(), now.getMonth()-3, 1), pq = qKey(prev);
+  const prevDone = S.quarters[pq] && QCHECK.every((_,i)=>S.quarters[pq][i]);
+  const lastMonthOfQ = now.getMonth()%3===2;
+  const planStartQ = qKey(parseD(DEFAULT.ageSetOn));
+  if(!prevDone && pq >= planStartQ){
+    orders.push({t:`Quarterly review overdue <span class="tag red">${pq}</span>`, d:'Rule 4: review balances and annual dividends every quarter.', act:`<button class="sm" onclick="go('plan')">Start review</button>`});
+  } else if(lastMonthOfQ && !qDone){
+    orders.push({t:`Quarterly review due this month <span class="tag">${q}</span>`, d:'This takes about 15 minutes. The checklist is on the Plan tab.', act:`<button class="sm" onclick="go('plan')">Start review</button>`});
+  }
+
+  // 3. stale balance
+  if(bi.asOf){
+    const days = Math.floor((now - parseD(bi.asOf))/864e5);
+    if(days > 30) orders.push({t:'Update your balance from Robinhood', d:`Your last update was ${days} days ago. Without real numbers, the rest of these orders are guesses.`, act:`<button class="sm" onclick="openSheet('balance')">Update</button>`});
+  }
+
+  // 4. stage push
+  const si = stageIndex(bal), st = STAGES[si];
+  orders.push({t:`${st.title.split(' · ')[0]}: ${st.push}`, d:`${money(Math.max(0,st.target-bal))} to the ${money(st.target)} stage target.`});
+
+  // 5. next milestone
+  const li = nextLevel(bal);
+  if(li>=0){
+    const m = monthsTo(bal, S.monthly, 7, LEVELS[li]);
+    const m2 = monthsTo(bal, S.monthly*2, 7, LEVELS[li]);
+    orders.push({t:`Next: Level ${li+1}, ${money(LEVELS[li])}`, d:`${money(LEVELS[li]-bal)} to go. At ${money(S.monthly)} a month, that takes about ${durTxt(m)}. At ${money(S.monthly*2)}, about ${durTxt(m2)}.`});
+  }
+
+  // 6. allocation drift
+  const tot = TICKERS.reduce((s,t)=>s+(+S.holdings[t]||0),0);
+  if(tot>0){
+    let worst=null, gap=0;
+    TICKERS.forEach(t=>{ const g = (S.targets[t]||0) - (S.holdings[t]/tot*100); if(g>gap){gap=g;worst=t;} });
+    if(worst && gap>=3) orders.push({t:`Send your next extra dollars to ${worst}`, d:`It is ${gap.toFixed(1)} points below its ${S.targets[worst]}% target.`});
+  }
+
+  // 7. raise prompt
+  orders.push({t:'Paid off a bill or brought in new income?', d:'Rule 2: when a debt is gone, its payment moves here. Record the raise so you can watch your contribution grow.', act:`<button class="sm ghost" onclick="openSheet('raise')">Record a raise</button>`});
+
+  $('orders').innerHTML = orders.map((o,i)=>`
+    <div class="order${o.done?' done':''}"><div class="n">${o.done?'✓':i+1}</div>
+    <div><div class="t">${o.t}</div><div class="d">${o.d}</div>${o.act?`<div class="act">${o.act}</div>`:''}</div></div>`).join('');
+}
+
+function render(){
+  const bi = balanceInfo(), bal = bi.bal;
+  $('hdrSub').textContent = `${money(bal,2)} invested · ${(bal/GOAL*100).toFixed(2)}% of goal`;
+  // orders tab
+  buildOrders();
+  $('contribBig').textContent = money(S.monthly);
+  const yrs = monthsTo(bal, S.monthly, 7, GOAL);
+  $('contribNote').textContent = `At this pace and a 7% return, you reach $600,000 in ${durTxt(yrs)}. Raising the monthly amount is what moves that date.`;
+  const doy = Math.floor((new Date() - new Date(new Date().getFullYear(),0,0))/864e5);
+  $('ruleToday').textContent = RULES[doy % RULES.length];
+
+  // progress
+  $('balBig').textContent = money(bal,2);
+  $('pctTxt').textContent = (bal/GOAL*100).toFixed(2)+'%';
+  $('mainBar').style.width = Math.min(100, bal/GOAL*100)+'%';
+  $('balAsOf').textContent = bi.asOf ? `Last Robinhood balance ${money(bi.snap,2)} on ${fmtD(bi.asOf)}${bi.added?` + ${money(bi.added,2)} logged contributions since`:''}` : 'No balance entered yet.';
+  $('incActual').textContent = money(trailingDiv()/12,2);
+  $('inc4').textContent = money(bal*0.04/12,2);
+  const li = nextLevel(bal);
+  $('levels').innerHTML = LEVELS.map((v,i)=>`<div class="lvl ${bal>=v?'hit':''} ${i===li?'next':''}"><div class="k">LEVEL ${i+1}${bal>=v?' ✓':''}</div><div class="a">${v>=1000?('$'+(v/1000)+'K'):money(v)}</div><div class="m">${money(v*0.04/12)}/mo</div></div>`).join('');
+  $('raiseHist').innerHTML = S.raises.slice().reverse().map(r=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${money(r.to)}/mo</b> <span class="muted small">${r.from?`from ${money(r.from)}`:''}</span><div class="small muted">${esc(r.note)}</div></div><div class="small muted">${fmtD(r.date)}</div></div>`).join('');
+
+  // holdings
+  const tot = TICKERS.reduce((s,t)=>s+(+S.holdings[t]||0),0);
+  $('holdRows').innerHTML = TICKERS.map(t=>{
+    const v=+S.holdings[t]||0, pct = tot? v/tot*100 : 0, tg=S.targets[t]||0, diff=pct-tg;
+    return `<tr><td><b>${t}</b></td><td class="r">${money(v,2)}</td><td class="r ${tot&&Math.abs(diff)>=3?(diff<0?'neg':'pos'):''}">${tot?pct.toFixed(1)+'%':'—'}</td><td class="r">${tg}%</td></tr>`;
+  }).join('') + `<tr><td><b>Total</b></td><td class="r"><b>${money(tot,2)}</b></td><td></td><td class="r">${TICKERS.reduce((s,t)=>s+(+S.targets[t]||0),0)}%</td></tr>`;
+  $('holdNote').textContent = tot ? 'Red means under target and green means over. BRK.B and TSLA pay no regular dividends, and VOO pays a low yield.' : 'Enter your holdings to see how close you are to your target mix.';
+  $('schedRows').innerHTML = SCHEDULE.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td class="muted small">${s[2]}</td></tr>`).join('');
+
+  // log
+  const rows = S.log.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  const lbl = {contribution:'Contribution', dividend:'Dividend', balance:'Balance'};
+  $('logRows').innerHTML = rows.map(e=>`<tr><td class="small">${fmtD(e.date)}</td><td>${lbl[e.type]}${e.ticker?` · ${esc(e.ticker)}`:''}${e.note?`<div class="small muted">${esc(e.note)}</div>`:''}</td><td class="r">${money(e.amount,2)}</td><td class="r"><button class="sm danger" onclick="delEntry(${e.id})">✕</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nothing logged yet.</td></tr>';
+
+  // plan
+  renderCalc();
+  const si = stageIndex(bal);
+  $('stages').innerHTML = STAGES.map((s,i)=>`<div class="stage ${i===si?'now':i<si?'past':''}"><b>${s.title}</b>${i===si?' <span class="tag">You are here</span>':i<si?' ✓':''}<div class="small" style="margin-top:4px;line-height:1.45">${s.text}</div></div>`).join('');
+  const q = qKey(new Date()); S.quarters[q] = S.quarters[q] || {};
+  $('qLabel').textContent = '· '+q;
+  $('qList').innerHTML = QCHECK.map((c,i)=>`<label class="check" style="color:var(--text);font-size:15px;margin:0"><input type="checkbox" ${S.quarters[q][i]?'checked':''} onchange="tickQ('${q}',${i},this.checked)"><span>${c}</span></label>`).join('');
+  $('rulesList').innerHTML = RULES.map((r,i)=>`<div class="check"><div class="n" style="flex:0 0 24px;height:24px;border-radius:50%;background:var(--card2);color:var(--gold2);display:grid;place-items:center;font-size:12px;font-weight:700">${i+1}</div><div style="line-height:1.4">${r}</div></div>`).join('');
+  $('ageInput').value = Math.floor(currentAge());
+}
+
+function renderCalc(){
+  const bal = balanceInfo().bal, c = S.calc;
+  $('cMonthly').value = c.monthly; $('cReturn').value = c.ret;
+  $('cMonthlyV').textContent = money(c.monthly)+' / month';
+  $('cReturnV').textContent = c.ret+'%';
+  const m = monthsTo(bal, c.monthly, c.ret, GOAL);
+  $('cYears').textContent = m===Infinity ? '100+' : (m/12).toFixed(1);
+  $('cAge').textContent = m===Infinity ? '—' : Math.round(currentAge() + m/12);
+  const b5 = balanceAfter(bal, c.monthly, c.ret, 60);
+  $('c5').textContent = money(b5); $('c5i').textContent = money(b5*0.04/12);
+}
+
+// ----- sheets -----
+function openSheet(kind){
+  const t = today();
+  let h='';
+  if(kind==='contribution') h = `<h3>Log contribution</h3><div class="muted small">The total you invested, for example this month’s recurring buys.</div>
+    <label>Amount</label><input id="fAmt" type="number" inputmode="decimal" step="0.01" value="${S.monthly}">
+    <label>Date</label><input id="fDate" type="date" value="${t}">
+    <label>Note (optional)</label><input id="fNote" placeholder="e.g. November recurring buys">`;
+  if(kind==='dividend') h = `<h3>Log dividend</h3><div class="muted small">Every dividend you log counts toward your real monthly income.</div>
+    <label>Fund</label><select id="fTick">${['SCHD','VOO','SCHH','Other'].map(x=>`<option>${x}</option>`).join('')}</select>
+    <label>Amount</label><input id="fAmt" type="number" inputmode="decimal" step="0.01">
+    <label>Date</label><input id="fDate" type="date" value="${t}">`;
+  if(kind==='balance') h = `<h3>Update balance</h3><div class="muted small">Enter the total investing value shown in Robinhood today.</div>
+    <label>Total balance</label><input id="fAmt" type="number" inputmode="decimal" step="0.01" value="${balanceInfo().bal.toFixed(2)}">
+    <label>Date</label><input id="fDate" type="date" value="${t}">`;
+  if(kind==='raise') h = `<h3>Record a raise</h3><div class="muted small">How much more can you invest each month? For example, a car payment that just ended.</div>
+    <label>Extra per month</label><input id="fAmt" type="number" inputmode="decimal" step="1" placeholder="e.g. 150">
+    <label>Where it came from</label><input id="fNote" placeholder="e.g. Credit card paid off">
+    <div class="small muted" style="margin-top:8px">Remember to change your Robinhood recurring buys to match.</div>`;
+  if(kind==='holdings') h = `<h3>Edit holdings</h3><div class="muted small">Current value and target % for each fund.</div>` +
+    TICKERS.map(tk=>`<div class="row" style="gap:8px;margin-top:6px"><div style="flex:0 0 64px;font-weight:700">${tk}</div><input id="h_${tk}" type="number" inputmode="decimal" step="0.01" placeholder="Value" value="${S.holdings[tk]||''}"><input id="t_${tk}" type="number" inputmode="numeric" style="flex:0 0 76px" value="${S.targets[tk]}"><span class="muted">%</span></div>`).join('');
+  h += `<div class="row" style="margin-top:16px;gap:8px"><button style="flex:1" onclick="submitSheet('${kind}')">Save</button><button class="ghost" onclick="closeSheet()">Cancel</button></div>`;
+  $('sheet').innerHTML = h; $('modal').classList.add('on');
+}
+function closeSheet(){ $('modal').classList.remove('on'); }
+$('modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeSheet(); });
+const nextId = () => S.log.reduce((m,e)=>Math.max(m,e.id),0)+1;
+
+function submitSheet(kind){
+  const amt = parseFloat(($('fAmt')||{}).value);
+  if(kind!=='holdings' && !(amt>0)){ toast('Enter an amount', true); return; }
+  const date = ($('fDate')||{}).value || today();
+  if(kind==='contribution') S.log.push({id:nextId(), date, type:'contribution', amount:amt, note:$('fNote').value.trim()});
+  if(kind==='dividend') S.log.push({id:nextId(), date, type:'dividend', amount:amt, ticker:$('fTick').value});
+  if(kind==='balance') S.log.push({id:nextId(), date, type:'balance', amount:amt});
+  if(kind==='raise'){
+    const from = S.monthly; S.monthly = Math.round((from+amt)*100)/100;
+    S.raises.push({date:today(), from, to:S.monthly, note:$('fNote').value.trim() || 'Contribution raise'});
+    S.calc.monthly = Math.max(S.calc.monthly, S.monthly);
+    toast(`Now ${money(S.monthly)}/month`);
+  }
+  if(kind==='holdings'){
+    TICKERS.forEach(tk=>{ S.holdings[tk] = parseFloat($('h_'+tk).value)||0; S.targets[tk] = parseFloat($('t_'+tk).value)||0; });
+  }
+  save(); closeSheet(); render();
+  if(kind!=='raise') toast('Saved');
+}
+function delEntry(id){
+  if(S.log.length<=1){ toast('Keep at least one entry', true); return; }
+  S.log = S.log.filter(e=>e.id!==id); save(); render();
+}
+function useHoldingsAsBalance(){
+  const tot = TICKERS.reduce((s,t)=>s+(+S.holdings[t]||0),0);
+  if(!tot){ toast('Enter holdings first', true); return; }
+  S.log.push({id:nextId(), date:today(), type:'balance', amount:tot, note:'From holdings total'}); save(); render(); toast('Balance updated');
+}
+function tickQ(q,i,v){ S.quarters[q]=S.quarters[q]||{}; S.quarters[q][i]=v; save(); buildOrders(); }
+
+function statusText(){
+  const bi = balanceInfo(), bal=bi.bal, li=nextLevel(bal), si=stageIndex(bal);
+  return [
+    `DIVIDEND PLAN STATUS (${fmtD(today())})`,
+    `Balance: ${money(bal,2)} (${(bal/GOAL*100).toFixed(2)}% of $600,000)`,
+    `Monthly contribution: ${money(S.monthly)}`,
+    `Actual dividends, last 12 months: ${money(trailingDiv(),2)}`,
+    `Current stage: ${STAGES[si].title}`,
+    li>=0 ? `Next milestone: Level ${li+1} at ${money(LEVELS[li])}, ${money(LEVELS[li]-bal)} to go` : 'All milestone levels reached',
+    `Years to goal at this pace (7%): ${durTxt(monthsTo(bal,S.monthly,7,GOAL))}`,
+    `Quarterly review ${qKey(new Date())}: ${QCHECK.every((_,i)=>(S.quarters[qKey(new Date())]||{})[i])?'done':'not done'}`,
+    `DOT: hold me to my rules, and tell me the one thing to do this week.`
+  ].join('\n');
+}
+function copyStatus(){
+  const t = statusText();
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>toast('Copied, now paste it to DOT')).catch(()=>{
+    const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy'); toast('Copied, now paste it to DOT');}catch(e){toast('Copy failed', true);} ta.remove();
+  });
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dividend-plan-backup-'+today()+'.json'; a.click();
+}
+$('importFile').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader(); r.onload = ()=>{ try{ const d = JSON.parse(r.result); if(!d.log) throw 0; S = Object.assign(structuredClone(DEFAULT), d); save(); render(); toast('Restored'); }catch(err){ toast('Not a valid backup', true);} };
+  r.readAsText(f); e.target.value='';
+});
+$('ageInput').addEventListener('change', e=>{ const v=parseInt(e.target.value); if(v>0){ S.age=v; S.ageSetOn=today(); save(); renderCalc(); } });
+$('cMonthly').addEventListener('input', e=>{ S.calc.monthly=+e.target.value; save(); renderCalc(); });
+$('cReturn').addEventListener('input', e=>{ S.calc.ret=+e.target.value; save(); renderCalc(); });
+
+function toast(msg, bad){ const t=$('toast'); t.textContent=msg; t.style.background = bad?'var(--red)':'var(--green)'; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2000); }
+function go(tab){
+  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on', s.id==='tab-'+tab));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+$('raiseBtn').addEventListener('click',()=>openSheet('raise'));
+load(); render();
+</script>
+</body>
+</html>
